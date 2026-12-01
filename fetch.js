@@ -10,7 +10,7 @@
 const fs = require("fs");
 
 // Launch Library 2 returns upcoming launches without requiring an API key.
-const API_URL = "https://ll.thespacedevs.com/2.3.0/launch/upcoming/";
+const API_URL = "https://ll.thespacedevs.com/2.3.0/launches/upcoming/";
 const LAUNCH_LIMIT = 7;
 
 function fail(message) {
