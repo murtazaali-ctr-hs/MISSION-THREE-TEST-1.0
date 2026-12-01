@@ -1,0 +1,66 @@
+name: Update launch data
+
+on:
+  schedule:
+    - cron: "14 12 * * 0"
+    - cron: "14 13 * * 0"
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      should_update: ${{ steps.gate.outputs.should_update }}
+    steps:
+      - name: Check whether to update
+        id: gate
+        shell: bash
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            should_update=true
+          elif [[ "$(TZ=America/Los_Angeles date '+%u %H:%M')" == "7 05:14" ]]; then
+            should_update=true
+          else
+            should_update=false
+          fi
+          echo "should_update=$should_update" >> "$GITHUB_OUTPUT"
+
+      - name: Check out main
+        if: steps.gate.outputs.should_update == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        if: steps.gate.outputs.should_update == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch launch data
+        if: steps.gate.outputs.should_update == 'true'
+        run: node fetch.js
+
+      - name: Commit updated data.json to main
+        if: steps.gate.outputs.should_update == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update launch data"
+            git push origin HEAD:main
+          else
+            echo "data.json is unchanged; nothing to commit."
+          fi
+
+  deploy:
+    needs: update
+    if: needs.update.outputs.should_update == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
