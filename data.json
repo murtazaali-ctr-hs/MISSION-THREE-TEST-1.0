@@ -1,19 +1,40 @@
 {
-  "title": "This week’s highs in Berkeley",
-  "unit": "°F",
-  "fetchedAt": "2026-11-29T18:00:00.000Z",
+  "title": "Upcoming rocket launches",
+  "unit": "days",
+  "fetchedAt": "2026-12-01T16:24:23.980Z",
   "source": {
-    "name": "Open-Meteo",
-    "url": "https://open-meteo.com/",
-    "credit": "Weather data by Open-Meteo.com"
+    "name": "Launch Library 2",
+    "url": "https://thespacedevs.com/llapi",
+    "credit": "Launch data by The Space Devs"
   },
   "items": [
-    { "label": "Sun", "value": 58 },
-    { "label": "Mon", "value": 61 },
-    { "label": "Tue", "value": 63 },
-    { "label": "Wed", "value": 60 },
-    { "label": "Thu", "value": 57 },
-    { "label": "Fri", "value": 59 },
-    { "label": "Sat", "value": 62 }
+    {
+      "label": "Tiangang Group 01",
+      "value": 0
+    },
+    {
+      "label": "Unknown Payload",
+      "value": 1
+    },
+    {
+      "label": "NROL-132",
+      "value": 3
+    },
+    {
+      "label": "CHORUS",
+      "value": 3
+    },
+    {
+      "label": "OneWeb 21",
+      "value": 5
+    },
+    {
+      "label": "SatNet LEO Group TBD?",
+      "value": 9
+    },
+    {
+      "label": "Metop-SG B1",
+      "value": 17
+    }
   ]
 }
