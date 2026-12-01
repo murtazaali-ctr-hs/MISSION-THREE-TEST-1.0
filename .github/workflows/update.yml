@@ -2,8 +2,8 @@ name: Update launch data
 
 on:
   schedule:
-    - cron: "14 12 * * 0"
-    - cron: "14 13 * * 0"
+    - cron: "14 5 * * 0"
+      timezone: "America/Los_Angeles"
   workflow_dispatch:
 
 jobs:
