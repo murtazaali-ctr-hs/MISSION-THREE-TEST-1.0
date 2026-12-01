@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My live dashboard</title>
+    <!-- The deploy workflow fills in __PAGES_URL__ with your site's address. -->
+    <meta property="og:title" content="My live dashboard" />
+    <meta property="og:description" content="Updated every week by my bot." />
+    <meta property="og:image" content="__PAGES_URL__/card.png" />
+    <meta property="og:url" content="__PAGES_URL__/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1 id="title">Loading…</h1>
+      <p class="stamp" id="stamp"></p>
+      <div id="chart" class="chart" role="img"></div>
+      <p class="credit" id="credit"></p>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

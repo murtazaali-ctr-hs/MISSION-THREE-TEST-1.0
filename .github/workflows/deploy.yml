@@ -1,0 +1,57 @@
+# Publishes the site to GitHub Pages and redraws the social card.
+# Runs when you push to main, when you press "Run workflow", and when another workflow calls it
+# (your update workflow should call this one after it commits new data).
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main # the newest commit, including data the bot just committed
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build the site folder
+        run: |
+          mkdir -p _site
+          cp index.html style.css app.js data.json _site/
+          sed -i "s#__PAGES_URL__#${{ steps.pages.outputs.base_url }}#g" _site/index.html
+
+      - name: Draw the social card
+        run: |
+          node card.js _site
+          google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
+            --window-size=1200,630 --screenshot="$PWD/_site/card.png" "file://$PWD/_site/card.html"
+          rm _site/card.html
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

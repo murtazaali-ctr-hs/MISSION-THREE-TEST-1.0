@@ -1,0 +1,19 @@
+{
+  "title": "This week’s highs in Berkeley",
+  "unit": "°F",
+  "fetchedAt": "2026-11-29T18:00:00.000Z",
+  "source": {
+    "name": "Open-Meteo",
+    "url": "https://open-meteo.com/",
+    "credit": "Weather data by Open-Meteo.com"
+  },
+  "items": [
+    { "label": "Sun", "value": 58 },
+    { "label": "Mon", "value": 61 },
+    { "label": "Tue", "value": 63 },
+    { "label": "Wed", "value": 60 },
+    { "label": "Thu", "value": 57 },
+    { "label": "Fri", "value": 59 },
+    { "label": "Sat", "value": 62 }
+  ]
+}
